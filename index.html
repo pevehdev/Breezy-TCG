@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grimório de Fusões — Breezy TCG</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="brand">
+      <div>
+        <h1>📖 GRIMÓRIO OFICIAL DE FUSÕES</h1>
+        <p class="subtitle">Breezy TCG — 20 Monstros de Fusão • 39 Receitas Exclusivas (Clique em qualquer carta para ampliar)</p>
+      </div>
+    </div>
+    <div class="controls">
+      <input id="searchInput" class="search-box" type="text" placeholder="🔎 Buscar carta (ex: Dragão, Raposa)...">
+      <button id="btnBookMode" class="btn active">📖 Modo Livro</button>
+      <button id="btnGridMode" class="btn">🗂️ Ver Todas</button>
+      <button id="btnPrint" class="btn">🖨️ Salvar PDF</button>
+    </div>
+  </header>
+
+  <nav class="filters" id="filterBar" aria-label="Filtros por elemento e raridade"></nav>
+
+  <!-- Modo Livro Aberto -->
+  <main id="bookContainer" class="book-shell">
+    <div class="book-spread" id="bookSpread"></div>
+    <div class="book-nav">
+      <button id="prevSpread" class="btn">◀ Página Anterior</button>
+      <div id="pageIndicator" class="page-indicator">Folha 1 / 10</div>
+      <button id="nextSpread" class="btn">Próxima Página ▶</button>
+    </div>
+  </main>
+
+  <!-- Modo Grade / Todas (também usado na impressão em PDF) -->
+  <section id="gridContainer" class="grid-mode" style="display:none;"></section>
+
+  <!-- Zoom da Carta em Tela Cheia -->
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img id="lbImg" src="" alt="">
+    <div id="lbCaption" class="lb-caption"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
